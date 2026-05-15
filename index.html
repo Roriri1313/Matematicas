@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Calculadora de operaciones matemáticas y figuras geométricas — área, perímetro y más." />
+  <title>MateCalc — Operaciones y Geometría</title>
+  <!-- Fuente legible y moderna -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Contenedor principal: limita ancho en pantallas grandes -->
+  <div class="app">
+    <header class="header">
+      <div class="header__brand">
+        <span class="header__logo" aria-hidden="true">∑</span>
+        <div>
+          <h1 class="header__title">MateCalc</h1>
+          <p class="header__tagline">Operaciones y geometría en un solo lugar</p>
+        </div>
+      </div>
+      <div class="header__actions">
+        <!-- Toggle tema: actualiza data-theme en <html> vía JS -->
+        <button type="button" class="btn btn--ghost theme-toggle" id="themeToggle" aria-label="Cambiar tema claro u oscuro" title="Tema claro / oscuro">
+          <span class="theme-toggle__icon theme-toggle__icon--sun" aria-hidden="true">☀️</span>
+          <span class="theme-toggle__icon theme-toggle__icon--moon" aria-hidden="true">🌙</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Navegación por pestañas (mobile first) -->
+    <nav class="tabs" role="tablist" aria-label="Secciones de la aplicación">
+      <button type="button" class="tabs__btn tabs__btn--active" role="tab" aria-selected="true" aria-controls="panel-math" id="tab-math" data-panel="math">
+        🔢 Operaciones
+      </button>
+      <button type="button" class="tabs__btn" role="tab" aria-selected="false" aria-controls="panel-geo" id="tab-geo" data-panel="geo">
+        📐 Figuras
+      </button>
+      <button type="button" class="tabs__btn" role="tab" aria-selected="false" aria-controls="panel-history" id="tab-history" data-panel="history">
+        📜 Historial
+      </button>
+    </nav>
+
+    <main class="main">
+      <!-- Panel: operaciones aritméticas -->
+      <section id="panel-math" class="panel panel--active" role="tabpanel" aria-labelledby="tab-math">
+        <article class="card">
+          <h2 class="card__title">Operaciones matemáticas</h2>
+          <p class="card__hint">Introduce dos números y elige una operación. ¡División por cero no está permitida!</p>
+          <div class="grid grid--2">
+            <label class="field">
+              <span class="field__label">Primer número</span>
+              <input type="number" id="mathA" class="field__input" inputmode="decimal" step="any" placeholder="0" />
+            </label>
+            <label class="field">
+              <span class="field__label">Segundo número</span>
+              <input type="number" id="mathB" class="field__input" inputmode="decimal" step="any" placeholder="0" />
+            </label>
+          </div>
+          <div class="btn-row btn-row--wrap">
+            <button type="button" class="btn btn--accent" data-op="add">➕ Suma</button>
+            <button type="button" class="btn btn--accent" data-op="sub">➖ Resta</button>
+            <button type="button" class="btn btn--accent" data-op="mul">✖️ Multiplicación</button>
+            <button type="button" class="btn btn--accent" data-op="div">➗ División</button>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn--outline" id="clearMath">Limpiar campos</button>
+          </div>
+          <div id="mathMessage" class="message message--hidden" role="status"></div>
+          <div id="mathResult" class="result result--hidden" aria-live="polite">
+            <span class="result__label">Resultado</span>
+            <span class="result__value" id="mathResultValue"></span>
+          </div>
+        </article>
+      </section>
+
+      <!-- Panel: figuras geométricas -->
+      <section id="panel-geo" class="panel" role="tabpanel" aria-labelledby="tab-geo" hidden>
+        <div class="geo-grid">
+          <!-- Círculo -->
+          <article class="card card--geo">
+            <h2 class="card__title">Círculo</h2>
+            <p class="card__hint">Radio en unidades (no negativo).</p>
+            <label class="field">
+              <span class="field__label">Radio (r)</span>
+              <input type="number" id="circleR" class="field__input" inputmode="decimal" step="any" min="0" placeholder="Ej. 5" />
+            </label>
+            <button type="button" class="btn btn--primary" data-shape="circle">Calcular área y perímetro</button>
+            <div class="shape-msg message message--hidden" data-msg="circle"></div>
+            <div class="result result--hidden" data-result="circle" aria-live="polite">
+              <div class="result__row"><span>Área</span><strong data-area="circle"></strong></div>
+              <div class="result__row"><span>Perímetro</span><strong data-perimeter="circle"></strong></div>
+            </div>
+          </article>
+
+          <!-- Cuadrado -->
+          <article class="card card--geo">
+            <h2 class="card__title">Cuadrado</h2>
+            <p class="card__hint">Lado en unidades (no negativo).</p>
+            <label class="field">
+              <span class="field__label">Lado (a)</span>
+              <input type="number" id="squareSide" class="field__input" inputmode="decimal" step="any" min="0" placeholder="Ej. 4" />
+            </label>
+            <button type="button" class="btn btn--primary" data-shape="square">Calcular área y perímetro</button>
+            <div class="shape-msg message message--hidden" data-msg="square"></div>
+            <div class="result result--hidden" data-result="square" aria-live="polite">
+              <div class="result__row"><span>Área</span><strong data-area="square"></strong></div>
+              <div class="result__row"><span>Perímetro</span><strong data-perimeter="square"></strong></div>
+            </div>
+          </article>
+
+          <!-- Rectángulo -->
+          <article class="card card--geo">
+            <h2 class="card__title">Rectángulo</h2>
+            <p class="card__hint">Base y altura (no negativas).</p>
+            <div class="grid grid--2">
+              <label class="field">
+                <span class="field__label">Base (b)</span>
+                <input type="number" id="rectB" class="field__input" inputmode="decimal" step="any" min="0" placeholder="Ej. 6" />
+              </label>
+              <label class="field">
+                <span class="field__label">Altura (h)</span>
+                <input type="number" id="rectH" class="field__input" inputmode="decimal" step="any" min="0" placeholder="Ej. 3" />
+              </label>
+            </div>
+            <button type="button" class="btn btn--primary" data-shape="rectangle">Calcular área y perímetro</button>
+            <div class="shape-msg message message--hidden" data-msg="rectangle"></div>
+            <div class="result result--hidden" data-result="rectangle" aria-live="polite">
+              <div class="result__row"><span>Área</span><strong data-area="rectangle"></strong></div>
+              <div class="result__row"><span>Perímetro</span><strong data-perimeter="rectangle"></strong></div>
+            </div>
+          </article>
+
+          <!-- Triángulo -->
+          <article class="card card--geo">
+            <h2 class="card__title">Triángulo</h2>
+            <p class="card__hint">Área con base y altura. Perímetro con tres lados (desigualdad triangular).</p>
+            <div class="grid grid--2">
+              <label class="field">
+                <span class="field__label">Base (área)</span>
+                <input type="number" id="triBase" class="field__input" inputmode="decimal" step="any" min="0" placeholder="Ej. 8" />
+              </label>
+              <label class="field">
+                <span class="field__label">Altura (área)</span>
+                <input type="number" id="triHeight" class="field__input" inputmode="decimal" step="any" min="0" placeholder="Ej. 5" />
+              </label>
+            </div>
+            <p class="card__sub">Lados para el perímetro</p>
+            <div class="grid grid--3">
+              <label class="field">
+                <span class="field__label">Lado a</span>
+                <input type="number" id="triA" class="field__input" inputmode="decimal" step="any" min="0" placeholder="a" />
+              </label>
+              <label class="field">
+                <span class="field__label">Lado b</span>
+                <input type="number" id="triB" class="field__input" inputmode="decimal" step="any" min="0" placeholder="b" />
+              </label>
+              <label class="field">
+                <span class="field__label">Lado c</span>
+                <input type="number" id="triC" class="field__input" inputmode="decimal" step="any" min="0" placeholder="c" />
+              </label>
+            </div>
+            <button type="button" class="btn btn--primary" data-shape="triangle">Calcular área y perímetro</button>
+            <div class="shape-msg message message--hidden" data-msg="triangle"></div>
+            <div class="result result--hidden" data-result="triangle" aria-live="polite">
+              <div class="result__row"><span>Área</span><strong data-area="triangle"></strong></div>
+              <div class="result__row"><span>Perímetro</span><strong data-perimeter="triangle"></strong></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Panel: historial -->
+      <section id="panel-history" class="panel" role="tabpanel" aria-labelledby="tab-history" hidden>
+        <article class="card">
+          <h2 class="card__title">Historial reciente</h2>
+          <p class="card__hint">Se guardan los últimos 25 cálculos en este dispositivo.</p>
+          <div class="btn-row">
+            <button type="button" class="btn btn--outline" id="clearHistory">Vaciar historial</button>
+          </div>
+          <div id="historyNotice" class="message message--hidden" role="status"></div>
+          <ul id="historyList" class="history-list" aria-live="polite"></ul>
+          <p id="historyEmpty" class="empty-state">Aún no hay cálculos. ¡Empieza a explorar!</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>MateCalc — Hecho con <span aria-label="amor">❤️</span> para aprender y practicar matemáticas</p>
+    </footer>
+  </div>
+
+  <script src="js/app.js" defer></script>
+</body>
+</html>
